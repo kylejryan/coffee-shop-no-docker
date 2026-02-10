@@ -9,7 +9,7 @@ export async function register() {
       if (event === "request") {
         rpsTracker.trackRequest();
       }
-      return originalEmit.apply(this, [event, ...args]);
+      return originalEmit.apply(this, [event, ...args] as Parameters<typeof originalEmit>);
     };
 
     const handleShutdown = (signal: string) => {

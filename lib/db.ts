@@ -9,10 +9,10 @@ export async function query(text: string, params?: unknown[]) {
   try {
     if (text.includes(";") && text.split(";").length > 2) {
       const statements = text.split(";").filter((stmt) => stmt.trim());
-      let result;
-      for (const statement of statements) {
-        if (statement.trim()) {
-          result = await client.query(statement.trim(), params);
+      let result = await client.query(statements[0].trim(), params);
+      for (let i = 1; i < statements.length; i++) {
+        if (statements[i].trim()) {
+          result = await client.query(statements[i].trim(), params);
         }
       }
       return result;
