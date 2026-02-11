@@ -50,7 +50,7 @@ export async function PUT(
       [name, description, price, image_url, stock_quantity, productId]
     );
 
-    return NextResponse.json(result.rows[0]);
+    return NextResponse.json(result?.rows[0]);
   } catch (error) {
     if (error instanceof Error && error.message === "Unauthorized") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

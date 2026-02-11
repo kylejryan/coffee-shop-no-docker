@@ -43,7 +43,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
     "SELECT id, email, role FROM users WHERE email = $1",
     [email]
   );
-  return result.rows[0] || null;
+  return result?.rows[0] || null;
 }
 
 export async function authenticateUser(
@@ -51,7 +51,7 @@ export async function authenticateUser(
   password: string
 ): Promise<User | null> {
   const result = await query("SELECT * FROM users WHERE email = $1", [email]);
-  const user = result.rows[0];
+  const user = result?.rows[0];
 
   if (!user) return null;
 

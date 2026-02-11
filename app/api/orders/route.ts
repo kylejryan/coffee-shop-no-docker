@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     const result = await query(ordersQuery, queryParams);
 
     // Convert price fields to numbers
-    const orders = result.rows.map((order) => ({
+    const orders = (result?.rows ?? []).map((order) => ({
       ...order,
       total_amount: parseFloat(order.total_amount),
       items:
@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
         "SELECT * FROM products WHERE id = $1",
         [item.product_id]
       );
-      const product = productResult.rows[0];
+      const product = productResult?.rows[0];
 
       if (!product) {
         return NextResponse.json(
@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
       [user.id, totalAmount]
     );
 
-    const order = orderResult.rows[0];
+    const order = orderResult?.rows[0];
 
     // Add order items
     for (const item of orderItems) {

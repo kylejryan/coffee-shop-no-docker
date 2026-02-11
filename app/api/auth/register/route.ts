@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const existingUser = await query("SELECT id FROM users WHERE email = $1", [
       email,
     ]);
-    if (existingUser.rows.length > 0) {
+    if ((existingUser?.rows?.length ?? 0) > 0) {
       return NextResponse.json(
         { error: "User already exists" },
         { status: 409 }
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
       [email, hashedPassword, "user"]
     );
 
-    const user = result.rows[0];
+    const user = result?.rows[0];
     const token = generateToken(user);
 
     const response = NextResponse.json({
